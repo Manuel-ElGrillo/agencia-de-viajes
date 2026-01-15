@@ -1,15 +1,13 @@
 const express = require("express");
+const router = require("./routes/index.js");
 
 const PORT = process.env.PORT || 4000;
 
+// Iniciando server
 const app = express();
-app.listen( () => {
+app.listen( PORT, () => {
     console.log("Server corriendo en el puerto " + PORT);
 } );
 
-app.get("/", (req, res) => {
-    res.send("Server started.") // res es un objeto que varias propiedades
-});
-
-// req = lo que enviamos
-// res = lo que recibimos
+// Routers
+app.use("/", router);
